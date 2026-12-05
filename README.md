@@ -19,7 +19,7 @@ BCA Minor Project (BCA-508), Chaudhary Charan Singh University, Meerut - IMS Noi
 ## Demo accounts
 | Role | E-mail | Password |
 |---|---|---|
-| Student | akash@hostelhub.com | Hostel@123 |
+| Student | ansh@hostelhub.com | Hostel@123 |
 | Warden | admin@hostelhub.com | Admin@123 |
 
 ## Run locally
@@ -54,4 +54,4 @@ screenshots/   # UI screenshots
 This is a client-side prototype: data lives only in the browser, and passwords are stored in plain text for demonstration. A production system needs a backend, a database and hashed passwords.
 
 ## Author
-Akash Kumar - BCA 5th Sem (2024-2027), IMS Noida. Guide: Dr. Pankaj Agarwal.
+Ansh Goyal - BCA 5th Sem (2024-2027), IMS Noida. Guide: Dr. Pankaj Agarwal.
