@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HostelHub – Hostel Room Allotment System</title>
+<style>
+:root{--p:#1e3a8a;--p2:#2563eb;--ac:#f59e0b;--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#dbe3ee;--ok:#166534;--okb:#dcfce7;--er:#991b1b;--erb:#fee2e2;--in:#1e40af;--inb:#dbeafe;--wa:#92400e;--wab:#fef3c7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--p:#1e293b;--p2:#3b82f6;--bg:#0b1220;--card:#131c2e;--tx:#e2e8f0;--mu:#94a3b8;--bd:#25324a;--ok:#86efac;--okb:#14532d;--er:#fca5a5;--erb:#450a0a;--in:#93c5fd;--inb:#1e3a8a;--wa:#fcd34d;--wab:#451a03}}
+:root[data-theme="dark"]{--p:#1e293b;--p2:#3b82f6;--bg:#0b1220;--card:#131c2e;--tx:#e2e8f0;--mu:#94a3b8;--bd:#25324a;--ok:#86efac;--okb:#14532d;--er:#fca5a5;--erb:#450a0a;--in:#93c5fd;--inb:#1e3a8a;--wa:#fcd34d;--wab:#451a03}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:14px}
+nav{background:var(--p);color:#fff;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 20px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav b{font-size:18px;margin-right:auto}nav b span{color:var(--ac)}
+nav a{color:#e2e8f0;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:13px}nav a:hover,nav a.on{background:rgba(255,255,255,.18)}
+main{max-width:1000px;margin:0 auto;padding:22px 16px}
+h1{font-size:22px;color:var(--p2);margin-bottom:4px}.sub{color:var(--mu);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:18px}
+.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:12px;padding:40px 24px;margin-bottom:18px}
+.hero h1{color:#fff;font-size:30px}.hero p{max-width:520px;margin:10px 0 18px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:10px;padding:16px}.stat b{font-size:24px;display:block}.stat small{opacity:.85}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:13px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{display:inline-block;background:var(--p2);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.o{background:transparent;border:1.5px solid #fff}.btn.s{padding:5px 12px;font-size:12px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.a{background:var(--ac);color:#1c1917}
+.al{padding:11px 14px;border-radius:8px;margin-bottom:14px}.al.ok{background:var(--okb);color:var(--ok)}.al.er{background:var(--erb);color:var(--er)}.al.in{background:var(--inb);color:var(--in)}
+.bar{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--bd);white-space:nowrap}th{font-size:11px;text-transform:uppercase;color:var(--mu)}
+.bd{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}.bd.ok{background:var(--okb);color:var(--ok)}.bd.er{background:var(--erb);color:var(--er)}.bd.wa{background:var(--wab);color:var(--wa)}
+.auth{max-width:420px;margin:20px auto}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{text-align:center;color:var(--mu);padding:20px;font-size:12px}
+@media(max-width:800px){.bar,.row{grid-template-columns:1fr}.hero{padding:28px 18px}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>© 2026 HostelHub · Client-side prototype · Data is stored in this browser only</footer>
+<script>
+const K='hostelhub_store',S='hostelhub_session';
+const DB={RENT:3000,DAYS:180,FINE:50,mem:null,sess:null,
+ seed(){return{members:[
+  {id:'STU-1001',name:'Akash Kumar',email:'akash@hostelhub.com',password:'Hostel@123',role:'student',gender:'Male',joined:'2026-01-10'},
+  {id:'WRD-0001',name:'Chief Warden',email:'admin@hostelhub.com',password:'Admin@123',role:'warden',gender:'Male',joined:'2026-01-01'}],
+ rooms:[['A-101','Boys',2],['A-102','Boys',3],['A-201','Boys',2],['B-101','Girls',2],['B-102','Girls',3],['B-201','Girls',4]]
+  .map(([n,b,s])=>({id:'RM-'+n,number:n,block:b,beds:s,occupied:0})),allots:[]}},
+ load(){if(this.mem)return this.mem;try{const r=localStorage.getItem(K);if(r)this.mem=JSON.parse(r)}catch(e){}
+  if(!this.mem){this.mem=this.seed();this.save()}return this.mem},
+ save(){try{localStorage.setItem(K,JSON.stringify(this.mem))}catch(e){}},
+ iso(d){return d.toISOString().slice(0,10)},
+ register(d){const db=this.load();
+  if(db.members.some(m=>m.email.toLowerCase()===d.email.trim().toLowerCase()))return{ok:false,msg:'An account with this email already exists.'};
+  db.members.push({id:'STU-'+(1000+db.members.length+1),name:d.name.trim(),email:d.email.trim(),password:d.password,role:'student',gender:d.gender,joined:this.iso(new Date())});
+  this.save();return{ok:true}},
+ login(e,p){const m=this.load().members.find(u=>u.email.toLowerCase()===(e||'').trim().toLowerCase());
+  if(!m||m.password!==p)return false;this.sess=m.id;try{sessionStorage.setItem(S,m.id)}catch(x){}return true},
+ user(){let id=this.sess;try{id=sessionStorage.getItem(S)||id}catch(x){}return id?this.load().members.find(m=>m.id===id)||null:null},
+ logout(){this.sess=null;try{sessionStorage.clear()}catch(x){}},
+ search(t,b,type){t=(t||'').trim().toLowerCase();return this.load().rooms.filter(r=>(!b||r.block===b)&&(!type||String(r.beds)===type)&&(!t||r.number.toLowerCase().includes(t)))},
+ addRoom(d){const db=this.load();const beds=parseInt(d.beds);
+  if(!d.number.trim()||isNaN(beds)||beds<1)return{ok:false,msg:'Enter valid room details.'};
+  if(db.rooms.some(r=>r.number.toLowerCase()===d.number.trim().toLowerCase()))return{ok:false,msg:'Room number already exists.'};
+  db.rooms.push({id:'RM-'+d.number.trim(),number:d.number.trim(),block:d.block,beds,occupied:0});this.save();return{ok:true}},
+ mine(id){return this.load().allots.filter(a=>a.memberId===id)},
+ allot(mid,rid,today=new Date()){const db=this.load();const r=db.rooms.find(x=>x.id===rid),m=db.members.find(x=>x.id===mid);
+  if(!r||!m)return{ok:false,msg:'Room not found.'};
+  if(r.occupied>=r.beds)return{ok:false,msg:'Room is full.'};
+  if(r.block!==(m.gender==='Male'?'Boys':'Girls'))return{ok:false,msg:'This block is not for your category.'};
+  if(db.allots.some(a=>a.memberId===mid&&!a.vacatedOn))return{ok:false,msg:'You already hold a room.'};
+  const due=new Date(today);due.setDate(due.getDate()+this.DAYS);
+  const a={id:'ALT-'+(db.allots.length+1),memberId:mid,roomId:rid,fromOn:this.iso(today),dueOn:this.iso(due),vacatedOn:null,fine:0};
+  r.occupied++;db.allots.push(a);this.save();return{ok:true,a}},
+ vacate(id,today=new Date()){const db=this.load();const a=db.allots.find(x=>x.id===id);
+  if(!a||a.vacatedOn)return{ok:false,msg:'Invalid or already vacated.'};
+  const late=Math.max(0,Math.floor((today-new Date(a.dueOn))/864e5));a.fine=late*this.FINE;a.vacatedOn=this.iso(today);
+  db.rooms.find(r=>r.id===a.roomId).occupied--;this.save();return{ok:true,fine:a.fine}},
+ changePw(id,cur,nw){const m=this.load().members.find(x=>x.id===id);if(!m||m.password!==cur)return false;m.password=nw;this.save();return true}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const $=s=>document.querySelector(s);
+let flash=null;
+const msg=(ok,t)=>`<div class="al ${ok?'ok':'er'}">${esc(t)}</div>`;
+const nameOf=(db,rid)=>(db.rooms.find(r=>r.id===rid)||{number:rid}).number;
+const V={};
+V.home=()=>`<div class="hero"><h1>Your Hostel Room, <span style="color:var(--ac)">Online</span></h1>
+<p>Browse rooms, check vacancy, get a room allotted and track your stay and charges from any device.</p>
+<a class="btn a" href="#register">Get Started</a> <a class="btn o" href="#login">Student Login</a></div>
+<div class="grid"><div class="stat"><small>Rooms</small><b>${DB.load().rooms.length}</b></div><div class="stat"><small>Allotment Period</small><b>180 Days</b></div><div class="stat"><small>Overstay Charge</small><b>Rs. 50 / day</b></div></div>`;
+V.login=()=>`<div class="card auth"><h1>Welcome Back</h1><p class="sub">Login to your hostel account</p><div id="e"></div>
+<form id="f" novalidate><label>Email</label><input id="em" type="email"><label>Password</label><input id="pw" type="password">
+<br><br><button class="btn" style="width:100%">Login</button></form>
+<p class="sub" style="margin-top:14px">New student? <a href="#register">Register here</a></p>
+<p class="sub">Demo: akash@hostelhub.com / Hostel@123 · admin@hostelhub.com / Admin@123</p></div>`;
+V.register=()=>`<div class="card auth"><h1>Join HostelHub</h1><p class="sub">Create your student account</p><div id="e"></div>
+<form id="f" novalidate><label>Full Name</label><input id="nm"><label>Email</label><input id="em" type="email">
+<label>Gender</label><select id="gn"><option>Male</option><option>Female</option></select>
+<div class="row"><div><label>Password</label><input id="pw" type="password" placeholder="Min. 8 characters"></div><div><label>Confirm</label><input id="cp" type="password"></div></div>
+<br><button class="btn" style="width:100%">Create Account</button></form></div>`;
+V.dashboard=u=>{const db=DB.load(),w=u.role==='warden',t=DB.iso(new Date());
+ let st;if(w){const beds=db.rooms.reduce((s,r)=>s+r.beds,0),occ=db.rooms.reduce((s,r)=>s+r.occupied,0);
+  st=[[db.rooms.length,'Rooms'],[beds,'Total Beds'],[occ,'Occupied Beds'],[beds-occ,'Vacant Beds']]}
+ else{const l=DB.mine(u.id),cur=l.find(a=>!a.vacatedOn);
+  st=[[cur?nameOf(db,cur.roomId):'None','Current Room'],[cur?Math.max(0,Math.ceil((new Date(cur.dueOn)-new Date(t))/864e5)):0,'Days Left'],['Rs. '+l.reduce((s,a)=>s+a.fine,0),'Overstay Charges']]}
+ const list=(w?db.allots:DB.mine(u.id)).slice(-5).reverse();
+ return `<h1>Welcome, ${esc(u.name.split(' ')[0])}</h1><p class="sub">Here is your hostel overview</p>
+<div class="grid">${st.map(([n,l])=>`<div class="stat"><b>${esc(n)}</b><small>${l}</small></div>`).join('')}</div>
+<div class="card"><b>Recent Activity</b><div class="tw"><table><tr><th>ID</th><th>Room</th><th>From</th><th>Due</th><th>Status</th></tr>
+${list.map(a=>`<tr><td>${esc(a.id)}</td><td>${esc(nameOf(db,a.roomId))}</td><td>${fmt(a.fromOn)}</td><td>${fmt(a.dueOn)}</td><td><span class="bd ${a.vacatedOn?'ok':a.dueOn<t?'er':'wa'}">${a.vacatedOn?'Vacated':a.dueOn<t?'Overstay':'Active'}</span></td></tr>`).join('')||'<tr><td colspan="5">No activity yet.</td></tr>'}</table></div></div>`};
+V.rooms=u=>`<h1>Search Rooms</h1><p class="sub">Filter by room number, block or bed capacity</p><div id="m"></div>
+<div class="card"><form id="f" class="bar"><div><label>Room Number</label><input id="t" placeholder="e.g. A-101"></div>
+<div><label>Block</label><select id="b"><option value="">All</option><option>Boys</option><option>Girls</option></select></div>
+<div><label>Beds</label><select id="ty"><option value="">Any</option><option>2</option><option>3</option><option>4</option></select></div>
+<button class="btn">Search</button></form></div>
+<div class="card"><div class="tw"><table><thead><tr><th>Room</th><th>Block</th><th>Beds</th><th>Vacancy</th><th>Rent / month</th><th>Action</th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
+V.myroom=u=>{const db=DB.load();return `<h1>My Allotment</h1><p class="sub">Vacate your room; overstay beyond 180 days costs Rs. 50 per day</p><div id="m"></div>
+<div class="card"><div class="tw"><table><thead><tr><th>ID</th><th>Room</th><th>From</th><th>Due</th><th>Vacated</th><th>Charges</th><th>Action</th></tr></thead><tbody>
+${DB.mine(u.id).map(a=>`<tr><td>${esc(a.id)}</td><td>${esc(nameOf(db,a.roomId))}</td><td>${fmt(a.fromOn)}</td><td>${fmt(a.dueOn)}</td><td>${a.vacatedOn?fmt(a.vacatedOn):'—'}</td><td>Rs. ${a.fine}</td><td>${a.vacatedOn?'<span class="bd ok">Vacated</span>':`<button class="btn s" data-v="${esc(a.id)}">Vacate</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No allotments yet.</td></tr>'}</tbody></table></div></div>`};
+V.addroom=()=>`<h1>Add Room</h1><p class="sub">Add a new room to the hostel (warden only)</p><div class="card" style="max-width:520px"><div id="e"></div>
+<form id="f"><label>Room Number</label><input id="n" placeholder="e.g. C-101"><div class="row"><div><label>Block</label><select id="b"><option>Boys</option><option>Girls</option></select></div>
+<div><label>Beds</label><input id="s" type="number" min="1" value="2"></div></div><br><button class="btn">Add Room</button></form></div>`;
+V.allotments=()=>{const db=DB.load();return `<h1>All Allotments</h1><p class="sub">Every allotment recorded in the hostel (warden only)</p>
+<div class="card"><div class="tw"><table><thead><tr><th>ID</th><th>Student</th><th>Room</th><th>From</th><th>Due</th><th>Vacated</th><th>Charges</th></tr></thead><tbody>
+${db.allots.map(a=>{const m=db.members.find(x=>x.id===a.memberId);return `<tr><td>${esc(a.id)}</td><td>${esc(m?m.name:a.memberId)}</td><td>${esc(nameOf(db,a.roomId))}</td><td>${fmt(a.fromOn)}</td><td>${fmt(a.dueOn)}</td><td>${a.vacatedOn?fmt(a.vacatedOn):'—'}</td><td>Rs. ${a.fine}</td></tr>`}).join('')||'<tr><td colspan="7">No allotments yet.</td></tr>'}</tbody></table></div></div>`};
+V.password=()=>`<h1>Change Password</h1><p class="sub">Keep your account secure</p><div class="card" style="max-width:520px"><div id="e"></div>
+<form id="f"><label>Current Password</label><input id="c" type="password"><label>New Password</label><input id="n" type="password" placeholder="Min. 8 characters">
+<label>Confirm New Password</label><input id="k" type="password"><br><br><button class="btn">Save Password</button></form></div>`;
+const B={};
+B.login=()=>$('#f').onsubmit=e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||pw.length<6){$('#e').innerHTML=msg(0,'Enter a valid email and a password of at least 6 characters.');return}
+ if(DB.login(em,pw))location.hash='dashboard';else $('#e').innerHTML=msg(0,'Invalid email or password. Please try again.')};
+B.register=()=>$('#f').onsubmit=e=>{e.preventDefault();const n=$('#nm').value,em=$('#em').value,pw=$('#pw').value;let er='';
+ if(n.trim().length<2)er='Please enter your name.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.trim()))er='Enter a valid email address.';
+ else if(pw.length<8)er='Password must be at least 8 characters.';else if(pw!==$('#cp').value)er='Passwords do not match.';
+ if(er){$('#e').innerHTML=msg(0,er);return}
+ const r=DB.register({name:n,email:em,password:pw,gender:$('#gn').value});
+ $('#e').innerHTML=r.ok?'<div class="al ok">Account created! <a href="#login">Click here to login</a></div>':msg(0,r.msg);if(r.ok)$('#f').reset()};
+B.rooms=u=>{const draw=()=>{const rs=DB.search($('#t').value,$('#b').value,$('#ty').value);
+  $('#tb').innerHTML=rs.map(r=>`<tr><td><b>${esc(r.number)}</b></td><td>${esc(r.block)}</td><td>${r.beds}</td><td><span class="bd ${r.occupied<r.beds?'ok':'er'}">${r.beds-r.occupied} / ${r.beds} free</span></td><td>Rs. ${DB.RENT}</td>
+  <td>${u.role==='student'?`<button class="btn s" data-a="${esc(r.id)}" ${r.occupied>=r.beds?'disabled':''}>Allot</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6">No rooms found.</td></tr>';
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const r=DB.allot(u.id,b.dataset.a);
+   $('#m').innerHTML=msg(r.ok,r.ok?'Room allotted. Valid until '+fmt(r.a.dueOn)+'.':r.msg);draw()})};
+ $('#f').onsubmit=e=>{e.preventDefault();draw()};draw()};
+B.myroom=u=>document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const r=DB.vacate(b.dataset.v);
+ flash=msg(r.ok,r.ok?'Room vacated. Overstay charge: Rs. '+r.fine+'.':r.msg);route()});
+B.addroom=()=>$('#f').onsubmit=e=>{e.preventDefault();const r=DB.addRoom({number:$('#n').value,block:$('#b').value,beds:$('#s').value});
+ $('#e').innerHTML=r.ok?msg(1,'Room added.'):msg(0,r.msg);if(r.ok)$('#f').reset()};
+B.password=u=>$('#f').onsubmit=e=>{e.preventDefault();const n=$('#n').value;let er='';
+ if(n.length<8)er='New password must be at least 8 characters.';else if(n!==$('#k').value)er='Passwords do not match.';
+ else if(!DB.changePw(u.id,$('#c').value,n))er='Current password is incorrect.';
+ $('#e').innerHTML=er?msg(0,er):msg(1,'Password updated successfully.');if(!er)$('#f').reset()};
+const PUB=['home','login','register'],WARD=['addroom','allotments'];
+function route(){let v=(location.hash||'#home').slice(1);if(!V[v])v='home';const u=DB.user();
+ if(!PUB.includes(v)&&!u){location.hash='login';return}
+ if(WARD.includes(v)&&u.role!=='warden'){location.hash='dashboard';return}
+ if(v==='myroom'&&u.role==='warden'){location.hash='dashboard';return}
+ const L=u?(u.role==='warden'?[['dashboard','Dashboard'],['rooms','Rooms'],['addroom','Add Room'],['allotments','All Allotments'],['password','Password']]:[['dashboard','Dashboard'],['rooms','Search Rooms'],['myroom','My Allotment'],['password','Password']]):[['home','Home'],['login','Login'],['register','Join']];
+ $('#nav').innerHTML='<b>Hostel<span>Hub</span></b>'+L.map(([h,t])=>`<a href="#${h}" class="${h===v?'on':''}">${t}</a>`).join('')+(u?'<a href="#" id="lo">Logout</a>':'');
+ if($('#lo'))$('#lo').onclick=e=>{e.preventDefault();DB.logout();location.hash='home'};
+ $('#app').innerHTML=(flash&&v==='myroom'?'':'')+V[v](u);
+ if(flash&&$('#m')){$('#m').innerHTML=flash}flash=null;
+ if(B[v])B[v](u);window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
